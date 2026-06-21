@@ -1,0 +1,240 @@
+/* RESET & VARIABLES */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+:root {
+  --primary-color: #03756F;
+  --bg-color: #F1FEFD;
+  --text-white: #ffffff;
+  --text-dark: #1a1a1a;
+  --text-grey: #555;
+  --radius-big: 32px;
+  --page-width: 2080px; /* Sesuai permintaan Anda */
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-dark);
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+/* Container Utama Membatasi Lebar ke 2080px */
+.main-container {
+  width: 100%;
+  max-width: var(--page-width);
+  background-color: var(--bg-color); 
+  /* Jika ingin ada frame putih di pinggirnya, ganti background di body, 
+     tapi sesuai gambar, bg menyatu. */
+}
+
+/* ----- NAVBAR ----- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0 40px 0;
+  font-size: 16px;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.nav-logo-box {
+  background: #FFD15C;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.nav-title {
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+.nav-sub {
+  background-color: rgba(3, 117, 111, 0.1);
+  color: var(--primary-color);
+  padding: 4px 12px;
+  border-radius: 4px;
+}
+
+.nav-right {
+  color: var(--text-grey);
+}
+
+/* ----- HEADER ----- */
+.hero-section {
+  margin-bottom: 40px;
+}
+
+/* Title: 60px */
+h1 {
+  font-size: 60px;
+  font-weight: 500;
+  color: var(--text-dark);
+  margin-bottom: 20px;
+}
+
+/* Subtitle/Desc: 20px (sesuai instruksi teks biasa) */
+.hero-desc {
+  font-size: 20px;
+  color: var(--text-grey);
+  line-height: 1.6;
+  max-width: 70%;
+}
+
+/* ----- BANNER IMAGE (Radius 32px) ----- */
+.banner-container {
+  margin-bottom: 80px;
+}
+
+.banner-card {
+  position: relative;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-big);
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.banner-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.banner-overlay {
+  position: absolute;
+  top: 20%;
+  right: 15%;
+  pointer-events: none;
+}
+
+.cursor-pointer {
+  font-size: 40px;
+  transform: rotate(-15deg);
+  position: absolute;
+  top: -30px;
+  right: 80px;
+}
+
+.name-tag {
+  background-color: #FFD15C;
+  color: #000;
+  padding: 10px 20px;
+  font-size: 24px; /* Subtitle size */
+  font-weight: 600;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+/* ----- CONTENT SPLIT ----- */
+.content-split {
+  display: flex;
+  justify-content: space-between;
+  gap: 80px;
+  margin-bottom: 100px;
+}
+
+.text-column {
+  flex: 1;
+}
+
+/* h2 subtitle: 24px */
+.text-column h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: var(--text-dark);
+}
+
+.text-column p {
+  font-size: 20px; /* Teks biasa: 20px */
+  line-height: 1.6;
+  color: var(--text-grey);
+  margin-bottom: 20px;
+}
+
+.cta-link {
+  margin-top: 30px;
+}
+.cta-link a {
+  color: #4A90E2;
+  text-decoration: underline;
+}
+
+.image-column {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.logo-mini-card {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  border-radius: 12px; /* Sesuai gambar asli */
+  object-fit: cover;
+}
+
+/* ----- FOOTER (Radius 32px) ----- */
+footer {
+  background-color: #fff; /* Footer background putih sesuai gambar */
+  border-radius: var(--radius-big);
+  padding: 40px;
+  margin-top: 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 40px;
+}
+
+.footer-top h4 {
+  font-size: 20px; 
+  font-weight: 500;
+  color: var(--text-dark);
+  margin-bottom: 5px;
+}
+
+.footer-link {
+  color: var(--text-grey);
+  text-decoration: none;
+}
+
+.footer-icon {
+  background: #000;
+  color: #fff;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+}
+
+.footer-bottom {
+  font-size: 16px;
+  color: var(--text-grey);
+}
+
+/* Responsive tweaks for smaller screens (mendekati pixel perfect di desktop) */
+@media (max-width: 1200px) {
+  .hero-desc { max-width: 100%; }
+  .content-split { flex-direction: column; gap: 40px; }
+  .image-column { justify-content: flex-start; }
+  .logo-mini-card { max-width: 100%; }
+}
